@@ -1,0 +1,59 @@
+{
+  "name": "agent-plugin-marketplace",
+  "description": "Plugins for planning, designing, implementing, and documenting software.",
+  "owner": {
+    "name": "Daniel Medeiros"
+  },
+  "plugins": [
+    {
+      "name": "agile-workflow",
+      "description": "Define, review, and deliver project work with stable scope and explicit approvals.",
+      "category": "Productivity",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dpmedeiros/agent-agile-workflow-plugin.git",
+        "sha": "d28162fd2a2dd18cc06489b3800e7f5633b02b55"
+      }
+    },
+    {
+      "name": "design-walkthrough",
+      "description": "Walk through software designs and delivered behavior, and review proposals for unnecessary complexity.",
+      "category": "Productivity",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dpmedeiros/agent-design-walkthrough-plugin.git",
+        "sha": "a4d4ee232035ac382c0578af720fe23706256ed8"
+      }
+    },
+    {
+      "name": "engineering-writing",
+      "description": "Guidance for drafting and revising engineering communication.",
+      "category": "Productivity",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dpmedeiros/agent-engineering-writing-plugin.git",
+        "sha": "b9e387b940215fc3ba2636906133a3aee72fe76b"
+      }
+    },
+    {
+      "name": "harness-gate",
+      "description": "Blocks Bash command segments that run javap and points agents to the library's source JAR.",
+      "category": "Developer Tools",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dpmedeiros/llm-harness-md-files.git",
+        "sha": "e7a8f63ccb5d9b33d0f7abf9acc92ba034fcf471"
+      }
+    },
+    {
+      "name": "independent-implementation",
+      "description": "Coordinate independent test writing, production implementation, fixes, and review.",
+      "category": "Productivity",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
+        "sha": "0c1b735c3d53914bbe32ca1c835ccf0f4c6bcc94"
+      }
+    }
+  ]
+}
