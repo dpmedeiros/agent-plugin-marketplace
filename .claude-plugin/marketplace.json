@@ -8,7 +8,7 @@
     {
       "name": "agile-workflow",
       "description": "Define, review, and deliver project work with stable scope and explicit approvals.",
-      "category": "Productivity",
+      "category": "Developer Tools",
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-agile-workflow-plugin.git",
@@ -18,7 +18,7 @@
     {
       "name": "design-walkthrough",
       "description": "Walk through software designs and delivered behavior, and review proposals for unnecessary complexity.",
-      "category": "Productivity",
+      "category": "Developer Tools",
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-design-walkthrough-plugin.git",
@@ -28,7 +28,7 @@
     {
       "name": "engineering-writing",
       "description": "Guidance for drafting and revising engineering communication.",
-      "category": "Productivity",
+      "category": "Developer Tools",
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-engineering-writing-plugin.git",
@@ -48,7 +48,7 @@
     {
       "name": "independent-implementation",
       "description": "Coordinate independent test writing, production implementation, fixes, and review.",
-      "category": "Productivity",
+      "category": "Developer Tools",
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
