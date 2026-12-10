@@ -1,0 +1,39 @@
+# Agent Plugin Marketplace
+
+Install Daniel Medeiros's agent plugins in Codex and Claude Code from a single marketplace. Each entry points to a specific commit in the plugin's source repository, so both clients install the same revision.
+
+## Install a plugin
+
+Add the marketplace once in each client you use. The commands below install Engineering Writing. To install another plugin, use its ID from the table before `@agent-plugin-marketplace`.
+
+### Codex
+
+```sh
+codex plugin marketplace add dpmedeiros/agent-plugin-marketplace --ref main
+codex plugin add engineering-writing@agent-plugin-marketplace
+```
+
+### Claude Code
+
+```sh
+claude plugin marketplace add dpmedeiros/agent-plugin-marketplace
+claude plugin install engineering-writing@agent-plugin-marketplace
+```
+
+## Plugins
+
+| Plugin ID | What it does | Source |
+| --- | --- | --- |
+| `agile-workflow` | Plan, review, and deliver project work. | [Agile Workflow](https://github.com/dpmedeiros/agent-agile-workflow-plugin) |
+| `design-walkthrough` | Work through software designs and review delivered behavior. | [Design Walkthrough](https://github.com/dpmedeiros/agent-design-walkthrough-plugin) |
+| `engineering-writing` | Draft and revise engineering documentation and messages. | [Engineering Writing](https://github.com/dpmedeiros/agent-engineering-writing-plugin) |
+| `harness-gate` | Enforce supported agent rules through hooks. | [LLM harness](https://github.com/dpmedeiros/llm-harness-md-files) |
+| `independent-implementation` | Assign test writing, implementation, fixes, and review to separate agents. | [Independent Implementation](https://github.com/dpmedeiros/agent-independent-implementation-plugin) |
+
+## Maintain the catalog
+
+To distribute a new plugin revision, set the entry's `source.sha` to the commit that should ship. Codex and Claude Code read the same file. [Marketplace manifest](.claude-plugin/marketplace.json)
+
+## License
+
+The marketplace is licensed under [Apache License 2.0](LICENSE). Each plugin's license is in its source repository.
