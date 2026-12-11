@@ -28,7 +28,7 @@ claude plugin install engineering-writing@agent-plugin-marketplace
 | `design-walkthrough` | Work through software designs and review delivered behavior. | [Design Walkthrough](https://github.com/dpmedeiros/agent-design-walkthrough-plugin) |
 | `engineering-writing` | Draft and revise engineering documentation and messages. | [Engineering Writing](https://github.com/dpmedeiros/agent-engineering-writing-plugin) |
 | `harness-gate` | Enforce supported agent rules through hooks. | [LLM harness](https://github.com/dpmedeiros/llm-harness-md-files) |
-| `independent-implementation` | Assign test writing, implementation, fixes, and review to separate agents. | [Independent Implementation](https://github.com/dpmedeiros/agent-independent-implementation-plugin) |
+| `independent-implementation` | Assign test writing, implementation, fixes, and review to separate agents. Run post-mortems after implementation. | [Independent Implementation](https://github.com/dpmedeiros/agent-independent-implementation-plugin) |
 
 ## Maintain the catalog
 

@@ -47,12 +47,12 @@
     },
     {
       "name": "independent-implementation",
-      "description": "Coordinate independent test writing, production implementation, fixes, and review.",
+      "description": "Coordinate independent test writing, production implementation, fixes, and review. Run post-mortems after implementation.",
       "category": "Developer Tools",
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
-        "sha": "0c1b735c3d53914bbe32ca1c835ccf0f4c6bcc94"
+        "sha": "710d1a7dc35d18a62b9446690aff385f6a893790"
       }
     }
   ]
