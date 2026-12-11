@@ -22,7 +22,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-design-walkthrough-plugin.git",
-        "sha": "490ed86d76f48131e3eb788acc69a550f09c1fd6"
+        "sha": "7da9ec74cab1ccb08c0ccfbcc5b4299ebbf77b17"
       }
     },
     {
@@ -42,7 +42,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/llm-harness-md-files.git",
-        "sha": "6c4b761bdb4fd359b96471da46e12c3a43dea7c6"
+        "sha": "dde3991f1c49d1a2f003fd9ca83ab3a3713fa5f3"
       }
     },
     {
