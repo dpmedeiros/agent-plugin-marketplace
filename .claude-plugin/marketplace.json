@@ -22,7 +22,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-design-walkthrough-plugin.git",
-        "sha": "490ed86d76f48131e3eb788acc69a550f09c1fd6"
+        "sha": "4b54eb53a01e47b397170d02469ed98c7b12c0df"
       }
     },
     {
@@ -32,7 +32,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-engineering-writing-plugin.git",
-        "sha": "a77e23af261e51058bb034744ceb42d1daa54077"
+        "sha": "6dc46a8fcac68173c70155604cfce0d2b46be16e"
       }
     },
     {
