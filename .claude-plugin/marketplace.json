@@ -42,7 +42,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/llm-harness-md-files.git",
-        "sha": "77f0a73880a05dba657129817dd0f7eed58d230a"
+        "sha": "a986bfd7cf17b88c959da13870863acf44af4d8d"
       }
     },
     {
@@ -52,7 +52,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
-        "sha": "f297ce04e22fcd161f121d80c6afbcc672071dc8"
+        "sha": "e8130290d962899413289df7b348d5caead91525"
       }
     }
   ]
