@@ -32,7 +32,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-engineering-writing-plugin.git",
-        "sha": "15055e2f854c9ef0e649ee7e3375787840f5f99a"
+        "sha": "a77e23af261e51058bb034744ceb42d1daa54077"
       }
     },
     {
@@ -42,7 +42,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/llm-harness-md-files.git",
-        "sha": "d0486e33587594122a67d0134f50e9f2befd0783"
+        "sha": "77f0a73880a05dba657129817dd0f7eed58d230a"
       }
     },
     {
