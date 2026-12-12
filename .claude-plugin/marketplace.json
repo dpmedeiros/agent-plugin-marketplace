@@ -12,7 +12,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-agile-workflow-plugin.git",
-        "sha": "129894875b2d78776a282135cd881dbfcf9d4e26"
+        "sha": "61526200631ed1fe46f1b003b3e6a01e35c0c074"
       }
     },
     {
@@ -22,7 +22,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-design-walkthrough-plugin.git",
-        "sha": "120cf16062d1375eff271e37579344cecf2fa977"
+        "sha": "1cc379c31b2d423282fd23fc499034758a9ca32c"
       }
     },
     {
@@ -32,7 +32,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-engineering-writing-plugin.git",
-        "sha": "b29c1285f745eabd08f7d6b71a9ad52f5c632dd9"
+        "sha": "dec4acf9cf16fb84a8b1a595fc8e211b4cce0ea8"
       }
     },
     {
@@ -42,7 +42,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/llm-harness-md-files.git",
-        "sha": "6d44e0889044c4f015155b685af0c871ba803b1b"
+        "sha": "f71fd8db6ad6e541cc9f5df5d78bdeae1995ece1"
       }
     },
     {
@@ -52,7 +52,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
-        "sha": "dfad173aeb3e3e853799b7dec002b5cfd0acd2a4"
+        "sha": "a8297fc0b9d37d5f3578cd222968dfc6db9e25fe"
       }
     }
   ]
