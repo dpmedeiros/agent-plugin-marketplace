@@ -12,7 +12,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-agile-workflow-plugin.git",
-        "sha": "98032def2cf2a6cb165b3941b78747726e4c86ab"
+        "sha": "129894875b2d78776a282135cd881dbfcf9d4e26"
       }
     },
     {
@@ -22,7 +22,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-design-walkthrough-plugin.git",
-        "sha": "7da9ec74cab1ccb08c0ccfbcc5b4299ebbf77b17"
+        "sha": "120cf16062d1375eff271e37579344cecf2fa977"
       }
     },
     {
@@ -32,7 +32,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-engineering-writing-plugin.git",
-        "sha": "774bafbe0dcff9484dfbae83df4132c826e6ec6f"
+        "sha": "b29c1285f745eabd08f7d6b71a9ad52f5c632dd9"
       }
     },
     {
@@ -42,17 +42,17 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/llm-harness-md-files.git",
-        "sha": "dde3991f1c49d1a2f003fd9ca83ab3a3713fa5f3"
+        "sha": "6d44e0889044c4f015155b685af0c871ba803b1b"
       }
     },
     {
       "name": "independent-implementation",
-      "description": "Coordinate independent test writing, production implementation, fixes, and review. Run post-mortems after implementation.",
+      "description": "Coordinate independent test writing, implementation, fixes and review. Investigate material rework in a post-mortem.",
       "category": "Developer Tools",
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
-        "sha": "e8130290d962899413289df7b348d5caead91525"
+        "sha": "dfad173aeb3e3e853799b7dec002b5cfd0acd2a4"
       }
     }
   ]
