@@ -22,7 +22,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-design-walkthrough-plugin.git",
-        "sha": "1cc379c31b2d423282fd23fc499034758a9ca32c"
+        "sha": "4fab10052f25d854d6ebe9304b9780af9e6ff993"
       }
     },
     {
@@ -32,17 +32,17 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-engineering-writing-plugin.git",
-        "sha": "c73d2ebe4f7d700505084ee640239c467a822fc1"
+        "sha": "c11c9df2aa07bbe4eecbe51f69ba0535b36a998d"
       }
     },
     {
       "name": "harness-gate",
-      "description": "Shared code review and Java dependency inspection skills with hooks for supported harness rules.",
+      "description": "Check instruction and plugin changes, select review sources, review code, inspect Java dependencies and choose Jira tools. Includes guide and shell hooks.",
       "category": "Developer Tools",
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/llm-harness-md-files.git",
-        "sha": "8ccf4ca70540494c18cd3cb22f84d7f4be7f4651"
+        "sha": "6256f6946dba7208dbf3b3917a642ec1a31226dc"
       }
     },
     {
@@ -52,7 +52,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
-        "sha": "bd1945ad82d22c01e0e51d9664fe42b475e6f319"
+        "sha": "013a0df088156de9b807208da0df1e25a9bd8149"
       }
     }
   ]
