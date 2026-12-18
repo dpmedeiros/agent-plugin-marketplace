@@ -2,12 +2,6 @@
 
 Install Daniel Medeiros's agent plugins in Codex and Claude Code from a single marketplace. Each entry points to a specific commit in the plugin's source repository, so both clients install the same revision.
 
-## An opinionated engineering workflow
-
-We strongly recommend reading the [engineering workflows guide](docs/engineering-workflows.md) before you start. Agree on behavior first. Establish tests independently before changing production code and verify the exact revision you intend to ship. Reuse existing tests and records where they suffice. People decide what to authorize and release.
-
-Use one plugin on its own or combine them. The guide follows a change from design through delivery and explains how projects can add formal evidence checks.
-
 ## Install a plugin
 
 Add the marketplace once in each client you use. The commands below install Engineering Writing. To install another plugin, use its ID from the table before `@agent-plugin-marketplace`.
