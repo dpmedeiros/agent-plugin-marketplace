@@ -1,7 +1,5 @@
 # Working with agents on a software change
 
-Agree on what the software should do. Establish acceptance tests independently before changing production code. Reuse tests that already prove the behavior and review the exact revision you intend to ship. People decide what to approve and release.
-
 ## Choose and install a plugin
 
 Each plugin works on its own. [Install the one you need in Codex or Claude Code.](../README.md#install-a-plugin)
