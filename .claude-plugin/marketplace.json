@@ -12,7 +12,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-agile-workflow-plugin.git",
-        "sha": "8424df3a17e26ff1e3ef28dbb32fe0375cf6e9ae"
+        "sha": "a3a55be76687741816e11ea655409e7156f93504"
       }
     },
     {
@@ -42,7 +42,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/llm-harness-md-files.git",
-        "sha": "10e3989098b2b92209764db4e6268a03bb7ced69"
+        "sha": "eea9b66561ac40d6849994ff334f8790da49a0b1"
       }
     },
     {
