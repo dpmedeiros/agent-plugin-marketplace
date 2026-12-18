@@ -16,6 +16,16 @@
       }
     },
     {
+      "name": "auto-effort",
+      "description": "Pick reasoning effort for each prompt with a small judge model, and show the effort and prompt-cache time above the prompt. Claude Code only.",
+      "category": "Developer Tools",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dpmedeiros/agent-auto-effort-plugin.git",
+        "sha": "2eb8efee62f962bafadc9192d03c65958737ff82"
+      }
+    },
+    {
       "name": "design-walkthrough",
       "description": "Walk through software designs and delivered behavior, and review proposals for unnecessary complexity.",
       "category": "Developer Tools",
