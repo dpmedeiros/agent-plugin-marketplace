@@ -22,12 +22,13 @@ claude plugin install engineering-writing@agent-plugin-marketplace
 
 ## Plugins
 
-| Plugin ID | What it does | Source |
-| --- | --- | --- |
-| `agile-workflow` | Plan, review, and deliver project work. | [Agile Workflow](https://github.com/dpmedeiros/agent-agile-workflow-plugin) |
-| `design-walkthrough` | Work through software designs and review delivered behavior. | [Design Walkthrough](https://github.com/dpmedeiros/agent-design-walkthrough-plugin) |
-| `engineering-writing` | Draft and revise engineering documentation and messages. | [Engineering Writing](https://github.com/dpmedeiros/agent-engineering-writing-plugin) |
-| `harness-gate` | Enforce supported agent rules through hooks. | [LLM harness](https://github.com/dpmedeiros/llm-harness-md-files) |
+| Plugin ID                    | What it does                                                                                                      | Source                                                                                              |
+|------------------------------|-------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
+| `agile-workflow`             | Plan, review, and deliver project work.                                                                           | [Agile Workflow](https://github.com/dpmedeiros/agent-agile-workflow-plugin)                         |
+| `auto-effort`                | Pick reasoning effort for each prompt and show the prompt-cache countdown. Claude Code only.                      | [Auto Effort](https://github.com/dpmedeiros/agent-auto-effort-plugin)                               |
+| `design-walkthrough`         | Work through software designs and review delivered behavior.                                                      | [Design Walkthrough](https://github.com/dpmedeiros/agent-design-walkthrough-plugin)                 |
+| `engineering-writing`        | Draft and revise engineering documentation and messages.                                                          | [Engineering Writing](https://github.com/dpmedeiros/agent-engineering-writing-plugin)               |
+| `harness-gate`               | Enforce supported agent rules through hooks.                                                                      | [LLM harness](https://github.com/dpmedeiros/llm-harness-md-files)                                   |
 | `independent-implementation` | Assign test writing, implementation, fixes, and review to separate agents. Run post-mortems after implementation. | [Independent Implementation](https://github.com/dpmedeiros/agent-independent-implementation-plugin) |
 
 ## Maintain the catalog
