@@ -20,7 +20,7 @@ Give Design Walkthrough the issue or draft design. Ask it to work through what p
 
 ### Choose when to update the design
 
-Design Walkthrough applies authorized edits after each completed topic by default. Use `sync=walkthrough` to save edits for the end or `sync=manual` to apply them on request. Set a team default in `.design-walkthrough.json`. If you need a durable review record, say where it can be saved. Approving the design and authorizing implementation are separate decisions. [Modes, configuration and review records](https://github.com/dpmedeiros/agent-design-walkthrough-plugin/blob/main/README.md#choose-when-design-documents-change)
+Design Walkthrough applies authorized edits after each completed topic by default. Use `sync=walkthrough` to save edits for the end or `sync=manual` to apply them on request. Set a team default in `.agents/design-walkthrough.json`. If you need a durable review record, say where it can be saved. Approving the design and authorizing implementation are separate decisions. [Modes, configuration and review records](https://github.com/dpmedeiros/agent-design-walkthrough-plugin/blob/main/README.md#choose-when-design-documents-change)
 
 <a id="establish-acceptance-tests-before-implementation"></a>
 
