@@ -1,36 +1,44 @@
-# Engineering workflows for people working with agents
+# Working with agents on a software change
 
-Agree on behavior before changing production code. Establish expected results independently of the implementation. Use repeatable checks for revisions, test selection and outcomes, and ask reviewers to judge whether the tests cover the right behavior. Verify the exact candidate you intend to ship. Reuse existing tests and records when they establish the facts you need. People decide what to authorize, accept and release.
+A customer retries an export after a timeout and ends up with two files. You want retries to return the original export. How do you give an agent enough direction to fix the bug and know whether the fix is ready to ship?
 
-Start with the plugin that fits your task. The plugins can share records when you use them together. Formal evidence enrollment adds project-selected checks to these workflows and requires separate administrator approval.
+Use the example below as a template for your own change. The same approach works if you maintain the project alone. Each plugin works on its own, so pick the one that helps with the work in front of you.
 
 ## Choose and install a plugin
 
-| Task | Plugin |
+| What are you trying to do? | Start here |
 | --- | --- |
-| Work through behavior, failure cases and design decisions | [Design Walkthrough](https://github.com/dpmedeiros/agent-design-walkthrough-plugin) |
-| Track work, check approvals and coordinate delivery | [Agile Workflow](https://github.com/dpmedeiros/agent-agile-workflow-plugin) |
-| Establish tests independently and review an implementation | [Independent Implementation](https://github.com/dpmedeiros/agent-independent-implementation-plugin) |
-| Explain decisions, changes and verification results | [Engineering Writing](https://github.com/dpmedeiros/agent-engineering-writing-plugin) |
-| Apply supported agent rules through hooks | [Harness Gate](https://github.com/dpmedeiros/llm-harness-md-files) |
+| Decide how the software should behave in a particular situation. | [Design Walkthrough](https://github.com/dpmedeiros/agent-design-walkthrough-plugin) |
+| Turn a decision into a work item, check who needs to approve it, or coordinate delivery. | [Agile Workflow](https://github.com/dpmedeiros/agent-agile-workflow-plugin) |
+| Have someone independent of the implementer establish the tests and review the fix. | [Independent Implementation](https://github.com/dpmedeiros/agent-independent-implementation-plugin) |
+| Explain a design decision, write a change summary, or report what you tested. | [Engineering Writing](https://github.com/dpmedeiros/agent-engineering-writing-plugin) |
+| Run supported checks on agent instructions or plugin changes through hooks. | [Harness Gate](https://github.com/dpmedeiros/llm-harness-md-files) |
 
-Follow the [marketplace installation instructions](../README.md#install-a-plugin) for Codex or Claude Code. Add the marketplace once and install only the plugins you intend to use. Start a fresh session and confirm that the selected skill appears. If a project pins a specific plugin revision, check that revision before using a command or configuration described here. An older local pin or duplicate installation can account for a missing skill or option.
+Add the marketplace in Codex or Claude Code, install the plugin you want, and start a fresh session. If a skill or option is missing, check the installed version and any version your project pins. [Marketplace installation instructions](../README.md#install-a-plugin)
 
-Use a project-owned source for work items, requirements, templates and approval rules. For independent work, give the coordinator the baseline revision, applicable criteria, test commands, required environments and report destinations. Assign separate test-writing, implementation and review roles using the host's supported agent configuration. For required review, qualify the actual runtime and its effective access before giving a fresh read-only session the candidate. The plugin READMEs describe host-specific setup.
+## Decide what the fix should do
 
-## Review a design and keep its documents current
+Tell Design Walkthrough what a person experiences and give it a specific decision to help with. Point it to the issue or design if you have one. You can start with this request.
 
-Start with a specific scenario and the decision it informs. For example, ask Design Walkthrough to review whether retrying after a lost response can create a second export. Name the design, associated acceptance criteria and authorized files. Request read-only scope when you only want to discuss decisions.
+> A customer retries an export after a timeout and gets two files. Walk me through what should happen if the first request already created a file, and what should happen if it never reached the server. Discuss the cases with me before updating any documents.
 
-| Synchronization mode | When authorized document edits happen |
+You might decide that a retry of the same request always returns the same export. Write down an example that makes the rule testable. The first request creates a file and loses its response. The retry returns that file’s identifier. The system still contains exactly one export for the request.
+
+If you use Agile Workflow, ask it to put the decision and the example in your existing issue or work item. Give the agent the project’s tracker, template and approval rules. Before authorizing implementation, confirm that the issue describes both what the customer should see and what should happen to the stored files. [Using Agile Workflow in a project](https://github.com/dpmedeiros/agent-agile-workflow-plugin/blob/main/README.md#use-it-in-a-project)
+
+<a id="review-a-design-and-keep-its-documents-current"></a>
+
+### Choose when to update the design
+
+Design Walkthrough can update the design, its examples and the acceptance criteria together. Tell it which files it may edit. Your project’s rules determine when those edits are allowed.
+
+| Mode | When edits happen |
 | --- | --- |
-| `topic` | After each completed major topic. This is the built-in default. |
-| `walkthrough` | During final reconciliation at the end of the walkthrough. |
-| `manual` | When you explicitly request an edit within a named scope. |
+| `topic` | After you finish a major topic. This is the default. |
+| `walkthrough` | At the end of the review, when the decisions have been checked together. |
+| `manual` | When you explicitly ask for a specific edit. |
 
-A major topic is a named agenda item. It finishes when the agreed scenarios are covered and the choices needed for that topic have been settled. An answer can settle one choice while the topic stays open. Keep unresolved questions and their affected scope visible.
-
-Set an optional default in the project root's `.design-walkthrough.json`.
+Add `sync=manual`, `sync=walkthrough` or `sync=topic` to your request to set the mode for this review. To share a default with your team, put `.design-walkthrough.json` at the project root. This example defaults to editing at the end.
 
 ```json
 {
@@ -39,93 +47,52 @@ Set an optional default in the project root's `.design-walkthrough.json`.
 }
 ```
 
-For one walkthrough, include `sync=manual`, `sync=walkthrough` or `sync=topic` in your request to the Design Walkthrough skill. A new explicit selection takes precedence over a saved selection, then the valid project default, then `topic`. Check the reported mode and its source. An invalid configuration suspends automatic edits while the discussion can continue within its authorized scope.
+Check the mode the agent reports when you start or resume. A configuration error pauses automatic edits. In manual mode, ask the agent to apply any remaining changes before approving the design. [Configuration and examples for both clients](https://github.com/dpmedeiros/agent-design-walkthrough-plugin/blob/main/README.md#choose-when-design-documents-change)
 
-Required project checkpoints and write permissions apply in every mode. At an authorized checkpoint, update the affected requirements, designs, examples and acceptance criteria together. Flag earlier topics for rechecking if a decision changes what they depend on. Report the verified edits and pending questions. Reconcile the full design before asking for approval. In `manual` mode, request any outstanding authorized edits first.
+For a walkthrough you plan to resume, keep the working log private and use it to find open questions. If someone needs to reconstruct the review later, authorize a durable record in your project’s existing store. When your project allows repository storage and has no convention, the skill can propose a versioned JSON record beside the design. Approval cites the completed review. Starting implementation requires its own authorization. [Starting or resuming a design review](https://github.com/dpmedeiros/agent-design-walkthrough-plugin/blob/main/README.md#start-or-resume-a-review)
 
-Use a private working log to resume a review. Recheck the current files, project rules and permissions on resume. If you need a durable review outcome, authorize the record and its destination explicitly. Use the existing work record or evidence store where it can preserve exact revisions. Where repository storage is allowed and there is no existing convention, Design Walkthrough can propose a versioned JSON record beside the design. Keep interim records open on unresolved questions. A completed record can still have implementation verification pending. The authorized person cites the exact completed review in the separate approval decision.
+<a id="establish-acceptance-tests-before-implementation"></a>
 
-## Establish acceptance tests before implementation
+## Catch the bug before changing the code
 
-Independent Implementation requires independent acceptance coverage for each implementation, including when you use it by itself. One implementation authorization covers preparation and execution of the tests for the agreed scope. The coordinator verifies readiness before production edits. Assign the independent author or verifier to establish expected outcomes from the requirements before the implementer changes the code. A solo maintainer can use a separate agent for that work.
+Independent Implementation always requires an independent check of the expected behavior. Your authorization to implement the agreed change covers preparing and running its tests. Ask a separate person or agent to establish what the tests must prove before the implementer edits production code.
 
-Reuse an existing unit or integration test when an independent verifier confirms the expected result and its ability to detect the relevant error. For the lost-response example, a retry test that checks there is exactly one export may be enough. Run it against the original revision to observe the duplicate and against the fix to verify the expected count. A test that checks only that the request succeeds leaves the duplicate behavior uncovered. Add the missing assertion. For a refactor, verify the behavior that must stay the same.
+> Use Independent Implementation for this export fix. Have a separate agent check whether our existing retry test catches duplicate files. Add only the missing coverage. Show me what fails on the original revision before starting the fix.
 
-**Protect the selected tests and expectations.** Cooperative protection is the default. Save an exact reference copy of the tests, fixtures, supporting code and selection inputs under the coordinator's control. Ask implementers and fixers to leave those inputs alone. Compare them with the saved copy before and after each assignment. A content match establishes equality at the comparison times. If the project requires enforced protection, verify effective write restrictions before dispatch.
+An existing unit or integration test may already do the job. A retry test that verifies the returned identifier and counts the stored files can catch the duplicate. If the current test checks only for a successful response, add the missing assertion. You should see the test catch the duplicate on the original revision and pass with one export on the corrected revision.
 
-**Defer only execution when necessary.** If a new interface is missing on the baseline, freeze the cases, expected results and available test code first. Record the obstacle and run the other baseline checks. Run the deferred case as soon as the interface is available. Before delivery, establish that the test can detect the relevant error and passes on the exact candidate. A compilation failure leaves the behavioral check open.
+If the original revision lacks the interface needed to run a new test, agree on the expected results first. Run the test as soon as the interface exists.
 
-**Verify the final candidate.** Compare the selected test cases with the actual inventory and outcomes. Recheck after a correction or integration changes the tested inputs. Keep adverse results and how they were resolved. If project rules allow focused re-review, reuse earlier coverage only with an independent comparison of the unchanged behavior and dependencies. Require current criteria, a fresh reviewer, a verdict on the corrected candidate and a link to the independent check of each correction. Require a full review if any reuse condition is missing.
+Have the person or agent coordinating the work save a copy of the tests and the files they depend on. By default, the implementer agrees to leave them alone. The coordinator checks them against the saved copy before and after the work. Independent Implementation calls this **cooperative protection**. If your project requires write restrictions, verify them before giving the implementer access. [Acceptance testing and test reuse](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/skills/independent-implementation/references/acceptance-testing.md) · [Configuring separate engineering roles](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#use-the-engineering-roles)
 
-For projects using formal implementation evidence, the Independent Implementation receipt checker accepts an optional `--formal-context` with its existing qualified runner, observation and receipt inputs. The coordinator supplies candidate and criteria identities from the verified request. A formal result of `pass` means the supplied records met the checker's comparisons. `nonpassing` identifies an unmet prerequisite and `invalid` identifies inputs that cannot be evaluated. The coordinator verifies record provenance, the complete case selection, baseline behavior and whether the tests detect relevant failures against the native evidence.
+## Review the fix and decide when to ship
 
-## Enroll a project in formal engineering evidence
+Ask for results on the exact revision you intend to merge. For the export fix, you want to see which test reproduced the bug, what changed after the fix, and what the reviewer checked. If the final revision changes after review, rerun the affected checks. If your project allows a focused re-review of a correction, a fresh reviewer checks the correction and verifies which earlier coverage still applies. A full review is required when that earlier coverage can’t be verified. [Independent review procedure](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/skills/independent-implementation/references/review.md)
 
-The administrator establishes project identity, the approved validator revision, trusted decision and evidence sources, and a recovery route in protected settings. The first explicitly authorized activation enrolls the project. Installing a plugin, writing a local manifest and submitting a policy for review are preparation steps. Use the ordinary workflow when a trusted source confirms the project is unenrolled. If enrollment or a selected policy is unavailable, hold the affected action and identify the missing source.
+When you’re satisfied with the fix, tell Agile Workflow which revision you accept and ask it to update the issue. If you use Knowledge Handoff to walk through the fix, have Agile Workflow record your answer from that conversation. Keep personal learning notes private. If you want the agent to merge or release the fix, name the destination and authorize that operation under your project’s rules. Afterward, check what actually landed. [Delivery walkthrough and Knowledge Handoff](https://github.com/dpmedeiros/agent-agile-workflow-plugin/blob/main/README.md#walk-through-a-delivery-and-assess-retention)
 
-### Select policies and authorities
+<a id="retain-evidence-and-recover-interrupted-work"></a>
 
-A project can adopt a complete shared policy, select a local policy or combine layers. Bind the ordered selection to immutable revisions and verified content identities. Later layers replace only fields defined as replaceable. Required reviewer groups, counts, separation, tests, evidence and external protections accumulate. An empty higher layer cannot erase a requirement. Resolve incompatible rules before activating the selection.
+### If you have to pick up the work later
 
-| Configure | What to verify |
-| --- | --- |
-| Applicability | Match every part of the actual change against approved kinds and risk classes. Keep test identities in the reviewed verification plan. Ask an authorized person to record the reason when impact is uncertain. A qualifying classification dispute needs its own authorized human disposition. |
-| Authority | Assign explicit actions to roles and identify any required distinct people. Verify the authenticated event, scope and role at decision time and recheck current authority at use. An agent can execute a delegated action for its accountable person. Obtain required human confirmation through a channel the agent cannot use to issue it. |
-| Enforcement | Name each protected action and the mechanism that can refuse it. A cooperating workflow can pause for review. Required external refusal needs protection at the actual destination. |
-| Storage | Set destinations, access, permitted fields, retention periods and triggers, holds and the owner responsible for recovery. Require archive confirmation at a specific action only where policy calls for it. |
-| Exceptions | Default to none. Where permitted, an authorized human can except a named additional source obligation for an exact scope and action. Check the time limit, current authority, compensating evidence and revocation. Keep the underlying test or review outcome visible. |
+Keep the issue, the tested revision and the useful results together. Save a failed test or review when you’ll need it to explain the correction. Follow your project’s retention rules and keep restricted reports in their approved store. A public summary can link to the public revision while the private record preserves the supporting details.
 
-Agile Workflow's `policy-authoring` skill can preview the affected rules and their sources. Ask it to draft a new revision or submit it for review only for those steps you authorize. The current trusted path governs approval and activation. A reorder, rollback or validator replacement requires fresh authority. For a validator change, compare both versions outside the authoritative job on identical read-only inputs. Include current pending work and past blocks. Resolve unexpected differences before adopting the change. Use the prior trust configuration for administrative confirmation.
+If a release times out, check the destination and its activity history before trying again. The export example applies here too. A missing response can leave you unsure whether the operation already happened. Retry only after confirming that the attempt neither completed nor can still complete and that your authorization is current. [Recording outcomes and recovering interrupted operations](https://github.com/dpmedeiros/agent-agile-workflow-plugin/blob/main/skills/agile-workflow/references/evidence-policy.md#record-and-execute)
 
-### Prepare local setup
+<a id="enroll-a-project-in-formal-engineering-evidence"></a>
 
-Agile Workflow's local setup helper takes a version 1 JSON readback from an authorized administrator. Keep it outside the project and under the administrator's control. The readback binds the authorized checkout to the project and records the host, approved validator SHA-256 and verified capabilities for the selected operations. The helper requires Python 3 and a platform with directory-relative operations and symlink protection.
+## Add formal evidence when your project needs it
 
-With write authorization, `apply` copies the fields approved for the project audience into the local `engineering/evidence-integration.json` manifest. The external `checkout` binding and raw `capability.source` references stay in the administrator's readback. Use a project label approved for everyone who can read the manifest because the label is copied into the project.
+Your project may want a rule that says a change to stored data needs an independent recovery test and a maintainer’s approval before merge. **Formal engineering evidence** lets the project name the records it requires and check them for a specific action. If your project confirms it is unenrolled, use its ordinary workflow. For an enrolled project, the active policy applies even if you skipped the local installer. If you can’t confirm the project’s status, ask its administrator before advancing the affected work. [What Agile Workflow does in each case](https://github.com/dpmedeiros/agent-agile-workflow-plugin/blob/main/README.md#check-engineering-evidence)
 
-Run these commands from the approved Agile Workflow plugin root. Set `project_root` to the project's absolute path and `readback` to the trusted external file.
+<a id="select-policies-and-authorities"></a>
 
-```sh
-python3 skills/agile-workflow/scripts/install_evidence.py plan --project-root "$project_root" --configuration "$readback"
-python3 skills/agile-workflow/scripts/install_evidence.py apply --project-root "$project_root" --configuration "$readback"
-python3 skills/agile-workflow/scripts/install_evidence.py verify --project-root "$project_root" --configuration "$readback"
-```
+1. **Choose the rules and who can approve.** Start with a shared policy if you have one and add project requirements where needed. If the company requires a security reviewer and your project requires a maintainer, both reviews still apply. Ask Policy Authoring to show the resulting requirements before you save or submit a revision. Approval binds to the exact ordered revisions. Keep prior revisions immutable and obtain fresh approval before switching back to one. Where policy permits it, a solo maintainer can confirm their own change through a separate human action the agent cannot perform. [Drafting a policy](https://github.com/dpmedeiros/agent-agile-workflow-plugin/blob/main/README.md#propose-a-policy) · [Policy and authority rules](https://github.com/dpmedeiros/agent-agile-workflow-plugin/blob/main/skills/agile-workflow/references/evidence-policy.md)
+2. **Set up the project.** The administrator chooses the trusted sources for decisions and test or review records. They also set who can read those records and how long to keep them. The installer previews, writes and verifies the local declaration using the administrator’s verified settings. Configure branch, release or deployment controls separately on the service that can actually refuse the operation. The setup instructions include the commands and supported settings for GitHub, GitLab and self-hosted systems. [Local setup and installer commands](https://github.com/dpmedeiros/agent-agile-workflow-plugin/blob/main/README.md#prepare-the-local-declaration)
+3. **Test the protection before turning it on.** In a disposable project, show that the destination refuses a change with missing evidence and allows an authorized change. Check what landed. Repeat with changed evidence or revoked permission after a passing check. An offline check can tell you that the records support an action. Only the destination can prove it will refuse the write. Activate the policy after the administrator authorizes the exact selection and verifies the required controls. [Verifying protection and activating a policy](https://github.com/dpmedeiros/agent-agile-workflow-plugin/blob/main/README.md#verify-protection-and-activate)
 
-Use `plan` for a preview. Use `verify` to compare the local declaration with the approved fields in the readback and check the sibling validator's digest. Repeat the plan to confirm that it proposes no further local writes. Reconcile a conflicting manifest with its owner before retrying. The helper reads supplied capability records offline. Host administrators configure and verify the actual controls through the host.
+<a id="prepare-local-setup"></a>
+<a id="check-each-action-in-the-protected-workflow"></a>
+<a id="verify-protections-at-each-destination"></a>
 
-### Check each action in the protected workflow
-
-Use a trusted coordinator to verify enrollment, policy, identity, evidence and complete history independently of the proposed change. It supplies a version 1 snapshot for the exact project, work, scope, candidate, target, action and check time. Keep the executable and evidence inputs outside the candidate's control in continuous integration. A developer can run the same approved offline evaluator on a coordinator-provided snapshot.
-
-```sh
-python3 skills/agile-workflow/scripts/evidence_policy.py check "$snapshot"
-```
-
-Read the JSON result as well as the exit code. `eligible` and `unenrolled` both exit `0` and have different consequences. `blocked` exits `1` for a policy block and `2` for malformed, unreadable or unsupported input. An enrolled action can advance only on a current `eligible` result with the required sources. Report the missing or failed obligation and its next owner. Preserve exceptions, open questions and adverse findings in their appropriate records.
-
-Check applicable prerequisites on direct entry and resume. Close the design review and verify implementation authority before starting. Verify protected expectations before production edits. Before asking for acceptance, create an immutable presentation record for the exact combined candidate. Identify the selected verification results, reviews, exceptions and any limitations shown to the approver. The acceptance decision must cite the exact earlier presentation. If a relied-on result, exception or limitation changes, present the updated evidence and obtain fresh acceptance before delivery.
-
-Use one project-designated acceptance conversation. If Knowledge Handoff is selected, have Agile Workflow refer to the same verified answer. Keep personal assessments private. By default, accept the presented result and authorize delivery separately. Combine confirmations only when policy permits the exact pair of decision stages and one person with both authorities explicitly makes both decisions. For example, a combined acceptance and publication confirmation authorizes publication to its named destination. Deployment requires its own authority for the exact destination. Honor any requirement for different people. Opening a draft pull request is a separate action and can precede acceptance when the project allows it.
-
-### Verify protections at each destination
-
-| Destination | What the administrator must verify |
-| --- | --- |
-| GitHub repository | Check the branch or ruleset, approved check source and all accounts or routes that can write to the protected target. Verify the actual human decision separately. |
-| GitLab repository | Check protected branch permissions, the required pipeline and merge request approval rules. Inspect direct push and alternate merge paths. |
-| Self-hosted repository | Demonstrate server-side refusal at the intended target and verify the identity and decision source. |
-| Release or deployment | The offline evaluator checks `merge`, `publish` and `deploy` separately. For deployment, supply the authority and protection evidence required for that exact target. Verify that each live endpoint can refuse an ineligible request. Protect its credentials and check alternate write paths. |
-
-The protected executor must bind the operation to current authority, the exact candidate and policy, the evidence and history identities, expected destination state and any one-use grant. Recheck the result on revocation, a new blocking finding or changed target. A local hook or successful offline check provides evidence about a specific evaluation. It takes an endpoint control to refuse a write. Identity-provider integration and execution-time protections still require live verification at each endpoint. Before relying on protected merge, demonstrate an otherwise permitted merge being refused for a missing prerequisite and an authorized merge completing in a disposable repository. Repeat with a changed candidate and separately with new adverse history or revoked authority.
-
-## Retain evidence and recover interrupted work
-
-Keep each decision and observed result in the designated record. Use stable versions that authorized readers can retrieve after temporary links or worktree paths change. Retain the source report when it carries essential facts or policy requires it. Keep failed attempts and corrective evidence. Apply retention periods to new records unless an authorized rule includes earlier records. Honor existing holds and verify access through the required period.
-
-When work needs both public and restricted records, keep complementary records with their own permitted fields. A restricted record can point to the public revision. Use a minimal authorized confirmation for a public claim that depends on restricted proof. Keep private identifiers, credentials and personal learning records out of public output. If one write fails, reconcile the record that succeeded before retrying the missing write.
-
-- **Document edits stopped midway.** Compare the files with the walkthrough log and apply only the remaining authorized changes. Recheck dependent topics and required examples before requesting approval.
-- **A check changed or lost its evidence.** Verify the current candidate, suite, policy and original record. Rerun dependent checks when inputs change. Report a preservation gap even when the action has no archive prerequisite.
-- **A release response was lost.** Reconcile authoritative execution history with the actual destination. Recover a confirmed result without publishing twice. Investigate a pending or unknown outcome before issuing another write.
-- **The earlier attempt definitively did nothing.** Retry the same operation only if it cannot complete later, the grant is still unused and current, and all checks are repeated. If the target advanced, use a new operation and verify the scope of any existing delegation on the new combined candidate.
-- **A required protection is unavailable.** Hold the affected action. Have the responsible administrator restore the approved control and demonstrate refusal before relying on it again.
+For command syntax and record formats, see [offline validation](https://github.com/dpmedeiros/agent-agile-workflow-plugin/blob/main/README.md#run-an-offline-check) and [formal review records](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/skills/independent-implementation/references/review.md). If your project allows exceptions, have the authorized person record the reason and limits for the specific requirement. Keep the original result with the decision. [Policy exceptions](https://github.com/dpmedeiros/agent-agile-workflow-plugin/blob/main/skills/agile-workflow/references/evidence-policy.md#exceptions)
