@@ -46,23 +46,13 @@
       }
     },
     {
-      "name": "harness-gate",
-      "description": "Inspect Java dependencies and use Maven sources when the hooks block javap.",
-      "category": "Developer Tools",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/dpmedeiros/llm-harness-md-files.git",
-        "sha": "5fc99b90ac3c73feceb695665ae1b7892b1053d0"
-      }
-    },
-    {
       "name": "independent-implementation",
-      "description": "Coordinate independent implementation and review, select review sources, and check skill and plugin changes. Includes Claude Code hooks.",
+      "description": "Coordinate implementation and review, check skill authoring, and inspect Java dependencies. Includes Codex and Claude Code hooks.",
       "category": "Developer Tools",
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
-        "sha": "43e2de1b8c8f197fa104b90fb8268f97eca229ad"
+        "sha": "4ee352099bda4c81488ba74da51c10cea9e3e261"
       }
     }
   ]

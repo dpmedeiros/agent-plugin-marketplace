@@ -18,9 +18,8 @@ Use the plugin that helps with the step you’re on.
 | `agile-workflow` | Split a feature into work items, check whether a Story is ready or walk through a delivery. [Agile Workflow examples](docs/engineering-workflows.md#agile-workflow) |
 | `auto-effort` | Pick reasoning effort for each prompt and show the prompt-cache countdown in Claude Code. [Auto Effort](https://github.com/dpmedeiros/agent-auto-effort-plugin#readme) |
 | `design-walkthrough` | Work through a design choice, simplify a proposal or review how a finished feature behaves. [Design Walkthrough examples](docs/engineering-workflows.md#design-walkthrough) |
-| `independent-implementation` | Have separate agents test, implement and review a change. Select review sources and check skill updates. [Independent Implementation examples](docs/engineering-workflows.md#independent-implementation) |
+| `independent-implementation` | Have separate agents test, implement and review a change. Select review sources, check skill updates and inspect Java dependencies. [Independent Implementation examples](docs/engineering-workflows.md#independent-implementation) |
 | `engineering-writing` | Revise a setup guide, explain a pull request or write a review finding someone can act on. [Engineering Writing examples](docs/engineering-workflows.md#engineering-writing) |
-| `harness-gate` | Inspect Java dependencies using their Maven sources. [Harness Gate examples](docs/engineering-workflows.md#harness-gate) |
 
 ## Install a plugin
 

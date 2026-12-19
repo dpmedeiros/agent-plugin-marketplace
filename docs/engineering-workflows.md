@@ -108,6 +108,12 @@ Use Independent Implementation when you want tests and review to check the requi
 
 In Claude Code, the Independent Implementation hooks can require the agent to read the applicable guide before editing instructions or code. [Claude Code hooks](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#claude-code-hooks)
 
+**Example prompt** · Inspect a Java dependency
+
+> Use Inspect Java Dependencies to find where our pinned Jackson version handles unknown JSON fields. Read the source JAR for that version and point me to the method.
+
+[Inspect Java dependencies](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#inspect-java-dependencies)
+
 ## Engineering Writing
 
 Use Engineering Writing when a reader needs to follow instructions, make a decision or act on a finding. Give it the draft or source material and say who will read it.
@@ -129,13 +135,3 @@ Use Engineering Writing when a reader needs to follow instructions, make a decis
 > Rewrite this review comment so the author can reproduce the empty-batch failure. Say which input triggers it and what the caller sees.
 
 [Write review comments](https://github.com/dpmedeiros/agent-engineering-writing-plugin/blob/main/README.md#write-a-review-comment)
-
-## Harness Gate
-
-Use Harness Gate to inspect Java dependencies. Its Claude Code and Codex hooks block direct `javap` commands and point the agent to Maven source files.
-
-**Example prompt** · Inspect a Java dependency
-
-> Use Inspect Java Dependencies to find where our pinned Jackson version handles unknown JSON fields. Read the source JAR for that version and point me to the method.
-
-[Inspect Java dependencies](https://github.com/dpmedeiros/llm-harness-md-files/blob/main/README.md#verify-a-change)
