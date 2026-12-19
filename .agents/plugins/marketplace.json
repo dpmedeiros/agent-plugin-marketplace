@@ -1,0 +1,59 @@
+{
+  "name": "agent-plugin-marketplace",
+  "description": "Plugins for planning, designing, implementing, and documenting software.",
+  "owner": {
+    "name": "Daniel Medeiros"
+  },
+  "plugins": [
+    {
+      "name": "agile-workflow",
+      "description": "Define, review, and deliver project work with stable scope and explicit approvals.",
+      "category": "Developer Tools",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dpmedeiros/agent-agile-workflow-plugin.git",
+        "sha": "a3a55be76687741816e11ea655409e7156f93504"
+      }
+    },
+    {
+      "name": "design-walkthrough",
+      "description": "Walk through software designs and delivered behavior, and review proposals for unnecessary complexity.",
+      "category": "Developer Tools",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dpmedeiros/agent-design-walkthrough-plugin.git",
+        "sha": "03d2b897ae72b2bbe1d62d621d3c5a8bba904e21"
+      }
+    },
+    {
+      "name": "engineering-writing",
+      "description": "Guidance for drafting and revising engineering communication.",
+      "category": "Developer Tools",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dpmedeiros/agent-engineering-writing-plugin.git",
+        "sha": "3071cb84afb8d5506ede7eb23248d4b7c805f555"
+      }
+    },
+    {
+      "name": "harness-gate",
+      "description": "Check instruction and plugin changes, select review sources, review code, inspect Java dependencies and choose Jira tools. Includes guide and shell hooks.",
+      "category": "Developer Tools",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dpmedeiros/llm-harness-md-files.git",
+        "sha": "eea9b66561ac40d6849994ff334f8790da49a0b1"
+      }
+    },
+    {
+      "name": "independent-implementation",
+      "description": "Coordinate independent test writing, implementation, fixes and review. Investigate material rework in a post-mortem.",
+      "category": "Developer Tools",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
+        "sha": "9be31ee35529644322a9a129ac727fee9d6b35b4"
+      }
+    }
+  ]
+}
