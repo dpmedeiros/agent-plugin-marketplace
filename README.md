@@ -30,8 +30,8 @@ claude plugin install engineering-writing@agent-plugin-marketplace
 | `auto-effort`                | Pick reasoning effort for each prompt and show the prompt-cache countdown. Claude Code only.                      | [Auto Effort](https://github.com/dpmedeiros/agent-auto-effort-plugin)                               |
 | `design-walkthrough`         | Work through software designs and review delivered behavior.                                                      | [Design Walkthrough](https://github.com/dpmedeiros/agent-design-walkthrough-plugin)                 |
 | `engineering-writing`        | Draft and revise engineering documentation and messages.                                                          | [Engineering Writing](https://github.com/dpmedeiros/agent-engineering-writing-plugin)               |
-| `harness-gate`               | Enforce supported agent rules through hooks.                                                                      | [LLM harness](https://github.com/dpmedeiros/llm-harness-md-files)                                   |
-| `independent-implementation` | Assign test writing, implementation, fixes, and review to separate agents. Run post-mortems after implementation. | [Independent Implementation](https://github.com/dpmedeiros/agent-independent-implementation-plugin) |
+| `harness-gate`               | Inspect Java dependencies and block direct `javap` commands in both clients.                                      | [Harness Gate](https://github.com/dpmedeiros/llm-harness-md-files)                                   |
+| `independent-implementation` | Coordinate coding and review. Apply coding standards and skill-authoring checks. | [Independent Implementation](https://github.com/dpmedeiros/agent-independent-implementation-plugin) |
 
 ## Maintain the catalog
 
