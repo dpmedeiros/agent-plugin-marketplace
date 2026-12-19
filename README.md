@@ -1,6 +1,6 @@
 # Agent Plugin Marketplace
 
-Install Daniel Medeiros’s agent plugins in Codex and Claude Code.
+Install Daniel Medeiros’s agent plugins in Codex and Claude Code. Plugins available in both clients use the same pinned revision.
 
 The plugins follow an opinionated engineering workflow:
 
@@ -24,7 +24,9 @@ Use the plugin that helps with the step you’re on.
 
 ## Install a plugin
 
-Add the marketplace once in each client you use. The commands install Engineering Writing. To install another plugin, substitute its ID from the table for `engineering-writing`.
+Add the marketplace once in each client you use. The commands install Engineering Writing. For another plugin available in your client, substitute its ID from the table for `engineering-writing`.
+
+**Auto Effort is available only in Claude Code.** Install it with `claude plugin install auto-effort@agent-plugin-marketplace` after adding the marketplace in Claude Code. It uses Claude Code’s mod API, and the Codex hook loader rejects its `modules` configuration.
 
 ### Codex
 
@@ -42,7 +44,7 @@ claude plugin install engineering-writing@agent-plugin-marketplace
 
 ## Maintain the catalog
 
-Set the plugin entry’s `source.sha` to the commit you want both clients to install. [Marketplace manifest](.claude-plugin/marketplace.json)
+Update the entry's `source.sha` in each catalog that lists the plugin. Keep the pins for shared plugins in sync. Add Claude Code mods such as Auto Effort to the Claude Code catalog. [Codex catalog](.agents/plugins/marketplace.json) · [Claude Code catalog](.claude-plugin/marketplace.json)
 
 ## License
 
