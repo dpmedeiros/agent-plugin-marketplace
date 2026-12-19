@@ -37,22 +37,22 @@
     },
     {
       "name": "harness-gate",
-      "description": "Check instruction and plugin changes, select review sources, review code, inspect Java dependencies and choose Jira tools. Includes guide and shell hooks.",
+      "description": "Inspect Java dependencies and use Maven sources when the hooks block javap.",
       "category": "Developer Tools",
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/llm-harness-md-files.git",
-        "sha": "f1bc616108ffb35577ba454fa47908b37034f000"
+        "sha": "5fc99b90ac3c73feceb695665ae1b7892b1053d0"
       }
     },
     {
       "name": "independent-implementation",
-      "description": "Coordinate independent test writing, implementation, fixes and review. Investigate material rework in a post-mortem.",
+      "description": "Coordinate independent implementation and review, select review sources, and check skill and plugin changes. Includes Claude Code hooks.",
       "category": "Developer Tools",
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
-        "sha": "78acc269a4df51a3ec76c04d5b1296300c364afa"
+        "sha": "a0ee2cde6e94091bc40e5bee50127304cce457c2"
       }
     }
   ]
