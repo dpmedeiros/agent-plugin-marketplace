@@ -96,19 +96,19 @@ Use Engineering Writing when a reader needs to follow instructions, make a decis
 
 > Use Engineering Writing to revise `docs/setup.md` for a developer on their first day. Get them to a successful local run before introducing optional settings. Preserve the working commands.
 
-[Write technical documentation](https://github.com/dpmedeiros/agent-engineering-writing-plugin/blob/e8806e47e85fdf1a4d52f03a58e91969fb6a1beb/README.md#rewrite-a-setup-guide)
+[Write technical documentation](https://github.com/dpmedeiros/agent-engineering-writing-plugin/blob/main/README.md#rewrite-a-setup-guide)
 
 **Example prompt** · Draft a change summary
 
 > Draft the pull request description from this diff and the test output. Explain what changed for users, which checks ran and which platforms still need verification.
 
-[Write change summaries](https://github.com/dpmedeiros/agent-engineering-writing-plugin/blob/e8806e47e85fdf1a4d52f03a58e91969fb6a1beb/README.md#draft-a-pull-request-description)
+[Write change summaries](https://github.com/dpmedeiros/agent-engineering-writing-plugin/blob/main/README.md#draft-a-pull-request-description)
 
 **Example prompt** · Explain a review finding
 
 > Rewrite this review comment so the author can reproduce the empty-batch failure. Say which input triggers it and what the caller sees.
 
-[Write review comments](https://github.com/dpmedeiros/agent-engineering-writing-plugin/blob/e8806e47e85fdf1a4d52f03a58e91969fb6a1beb/README.md#write-a-review-comment)
+[Write review comments](https://github.com/dpmedeiros/agent-engineering-writing-plugin/blob/main/README.md#write-a-review-comment)
 
 ## Harness Gate
 
