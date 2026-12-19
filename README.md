@@ -1,16 +1,22 @@
 # Agent Plugin Marketplace
 
-Install Daniel Medeiros's agent plugins in Codex and Claude Code from a single marketplace. Each entry points to a specific commit in the plugin's source repository, so both clients install the same revision.
+Install Daniel Medeiros’s agent plugins in Codex and Claude Code.
 
-## An opinionated engineering workflow
+The plugins follow an opinionated engineering workflow. Agree on what the software should do before coding. Have someone other than the implementer decide what the tests must prove. Review the exact revision you plan to ship and leave approval and release decisions to people. Use the plugin that helps with the step you’re on.
 
-We strongly recommend reading the [engineering workflows guide](docs/engineering-workflows.md) before you start. Agree on behavior first. Establish tests independently before changing production code and verify the exact revision you intend to ship. Reuse existing tests and records where they suffice. People decide what to authorize and release.
+## Plugins
 
-Use one plugin on its own or combine them. The guide follows a change from design through delivery and explains how projects can add formal evidence checks.
+| Plugin ID | When to use it |
+| --- | --- |
+| `agile-workflow` | Split a feature into work items, check whether a Story is ready or walk through a delivery. [Agile Workflow examples](docs/engineering-workflows.md#agile-workflow) |
+| `design-walkthrough` | Work through a design choice, simplify a proposal or review how a finished feature behaves. [Design Walkthrough examples](docs/engineering-workflows.md#design-walkthrough) |
+| `independent-implementation` | Have separate agents establish tests, implement a change and review the result. [Independent Implementation examples](docs/engineering-workflows.md#independent-implementation) |
+| `engineering-writing` | Revise a setup guide, explain a pull request or write a review finding someone can act on. [Engineering Writing examples](docs/engineering-workflows.md#engineering-writing) |
+| `harness-gate` | Review instruction changes before committing, inspect an exact Java dependency version or check which sources a review covers. [Harness Gate examples](docs/engineering-workflows.md#harness-gate) |
 
 ## Install a plugin
 
-Add the marketplace once in each client you use. The commands below install Engineering Writing. To install another plugin, use its ID from the table before `@agent-plugin-marketplace`.
+Add the marketplace once in each client you use. The commands install Engineering Writing. To install another plugin, substitute its ID from the table for `engineering-writing`.
 
 ### Codex
 
@@ -26,20 +32,10 @@ claude plugin marketplace add dpmedeiros/agent-plugin-marketplace
 claude plugin install engineering-writing@agent-plugin-marketplace
 ```
 
-## Plugins
-
-| Plugin ID | What it does | Source |
-| --- | --- | --- |
-| `agile-workflow` | Plan, review, and deliver project work. | [Agile Workflow](https://github.com/dpmedeiros/agent-agile-workflow-plugin) |
-| `design-walkthrough` | Work through software designs and review delivered behavior. | [Design Walkthrough](https://github.com/dpmedeiros/agent-design-walkthrough-plugin) |
-| `engineering-writing` | Draft and revise engineering documentation and messages. | [Engineering Writing](https://github.com/dpmedeiros/agent-engineering-writing-plugin) |
-| `harness-gate` | Enforce supported agent rules through hooks. | [LLM harness](https://github.com/dpmedeiros/llm-harness-md-files) |
-| `independent-implementation` | Assign test writing, implementation, fixes, and review to separate agents. Run post-mortems after implementation. | [Independent Implementation](https://github.com/dpmedeiros/agent-independent-implementation-plugin) |
-
 ## Maintain the catalog
 
-To distribute a new plugin revision, set the entry's `source.sha` to the commit that should ship. Codex and Claude Code read the same file. [Marketplace manifest](.claude-plugin/marketplace.json)
+Set the plugin entry’s `source.sha` to the commit you want both clients to install. [Marketplace manifest](.claude-plugin/marketplace.json)
 
 ## License
 
-The marketplace is licensed under [Apache License 2.0](LICENSE). Each plugin's license is in its source repository.
+The marketplace is licensed under [Apache License 2.0](LICENSE). Each plugin’s license is in its source repository.
