@@ -68,7 +68,7 @@ Use Design Walkthrough when a design choice needs a decision or you want to see 
 
 ## Independent Implementation
 
-Use Independent Implementation when you want tests and review to check the required behavior independently of the production code. Separate agents establish coverage, make changes and review the candidate.
+Use Independent Implementation when you want tests and review to check the required behavior independently of the production code. Separate agents establish coverage, make changes and review the candidate. Use its companion skills for code review, review source selection and skill authoring.
 
 **Example prompt** · Fix a bug with independent tests
 
@@ -80,13 +80,33 @@ Use Independent Implementation when you want tests and review to check the requi
 
 > Use Independent Implementation to review this pull request against issue #42. Identify the revision and tests you checked. If a correction changes the revision, check the changed behavior and say which earlier checks still apply.
 
-[Prepare an independent review](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/79e0b0eace19c1ec0184783155664f67d8850eb3/README.md#use-the-skill)
+[Prepare an independent review](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#use-the-skill)
 
 **Example prompt** · Investigate costly rework
 
 > Run an Implementation Post-Mortem on the export fix. Trace why the restart case surfaced after two rounds of fixes and identify the earliest check that could have caught it.
 
 [Run an Implementation Post-Mortem](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#use-the-skill)
+
+**Example prompt** · Check agent instructions and plugin changes
+
+> Use Skill Authoring on the staged `AGENTS.md` and skill edits. Flag conflicting rules and check the plugin version and behavioral eval coverage.
+
+[Check instruction and plugin changes](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#author-skills-and-plugins)
+
+**Example prompt** · Choose review sources
+
+> Use Review Sources to check which release-policy documents apply to this pull request. Read each candidate’s opening and headings before deciding whether to exclude it.
+
+[Select review sources](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#review-code-and-choose-sources)
+
+**Example prompt** · Review code
+
+> Use Independent Implementation’s Code Review skill on this branch. Check the complete diff against `main` and cite the file and line for each issue you find.
+
+[Review code](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#review-code-and-choose-sources)
+
+In Claude Code, the Independent Implementation hooks can require the agent to read the applicable guide before editing instructions or code. [Claude Code hooks](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#claude-code-hooks)
 
 ## Engineering Writing
 
@@ -112,36 +132,10 @@ Use Engineering Writing when a reader needs to follow instructions, make a decis
 
 ## Harness Gate
 
-Use Harness Gate when you want agents to follow your engineering guides during edits and reviews. Its skills cover the tasks below. Its hooks run automatically in supported clients, with different checks in Codex and Claude Code.
-
-**Example prompt** · Check agent instructions and plugin changes
-
-> Use Check Instruction and Plugin Changes on the staged `AGENTS.md` and skill edits. Flag conflicting rules and check whether the plugin needs a version bump.
-
-[Check instruction and plugin changes](https://github.com/dpmedeiros/llm-harness-md-files/blob/main/README.md#skills-and-companion-plugins)
-
-**Example prompt** · Choose review sources
-
-> Use Review Sources to check which release-policy documents apply to this pull request. Read each candidate’s opening and headings before deciding whether to exclude it.
-
-[Select review sources](https://github.com/dpmedeiros/llm-harness-md-files/blob/main/README.md#skills-and-companion-plugins)
-
-**Example prompt** · Review code
-
-> Use Harness Gate’s Code Review skill on this branch. Check the complete diff against `main` and cite the file and line for each issue you find.
-
-[Review code](https://github.com/dpmedeiros/llm-harness-md-files/blob/main/README.md#skills-and-companion-plugins)
+Use Harness Gate to inspect Java dependencies. Its Claude Code and Codex hooks block direct `javap` commands and point the agent to Maven source files.
 
 **Example prompt** · Inspect a Java dependency
 
 > Use Inspect Java Dependencies to find where our pinned Jackson version handles unknown JSON fields. Read the source JAR for that version and point me to the method.
 
-[Inspect Java dependencies](https://github.com/dpmedeiros/llm-harness-md-files/blob/main/README.md#skills-and-companion-plugins)
-
-**Example prompt** · Look up work in Jira
-
-> Use the Jira skill to read REPORT-42 and summarize its acceptance criteria.
-
-[Choose how to access Jira](https://github.com/dpmedeiros/llm-harness-md-files/blob/main/README.md#skills-and-companion-plugins)
-
-In Claude Code, the hooks can require the agent to read the applicable code guide before its first edit. In Codex, the shell hook blocks `javap` and points the agent to the Java source JAR. [Claude Code hooks](https://github.com/dpmedeiros/llm-harness-md-files/blob/main/README.md#hooks-plugin-claude-code) · [Codex hooks](https://github.com/dpmedeiros/llm-harness-md-files/blob/main/README.md#hooks-plugin-codex)
+[Inspect Java dependencies](https://github.com/dpmedeiros/llm-harness-md-files/blob/main/README.md#verify-a-change)
