@@ -2,7 +2,14 @@
 
 Install Daniel Medeiros’s agent plugins in Codex and Claude Code.
 
-The plugins follow an opinionated engineering workflow. Agree on what the software should do before coding. Have someone other than the implementer decide what the tests must prove. Review the exact revision you plan to ship and leave approval and release decisions to people. Use the plugin that helps with the step you’re on.
+The plugins follow an opinionated engineering workflow:
+
+- Agree on what the software should do before coding using Agile practices and a thorough design authoring and review workflow
+- Use TDD development practices
+- Implementation and testing should be done independently by separate agents without bias
+- Review the exact revision you plan to ship and leave approval and release decisions to people
+
+Use the plugin that helps with the step you’re on.
 
 ## Plugins
 
