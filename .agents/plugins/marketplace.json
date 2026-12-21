@@ -16,6 +16,16 @@
       }
     },
     {
+      "name": "auto-effort",
+      "description": "Pick reasoning effort for each prompt. Supports Claude Code and Conocidex builds with prompt effort hooks.",
+      "category": "Developer Tools",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dpmedeiros/agent-auto-effort-plugin.git",
+        "sha": "c6f1cd4c301015b9418e723c397851e73300a8e6"
+      }
+    },
+    {
       "name": "design-walkthrough",
       "description": "Walk through software designs and delivered behavior, and review proposals for unnecessary complexity.",
       "category": "Developer Tools",

@@ -1,5 +1,7 @@
 # Verify that the published Codex catalog excludes Auto Effort
 
+This historical procedure applies to marketplace revisions before Auto Effort gained Conocidex support. For current installations, see the [Auto Effort setup guide](https://github.com/dpmedeiros/agent-auto-effort-plugin#install).
+
 The marketplace publishes two catalogs from the same repository. Codex uses [the Codex catalog](../../.agents/plugins/marketplace.json) and Claude Code uses [the Claude Code catalog](../../.claude-plugin/marketplace.json). Verify that a fresh Codex install can use a shared plugin and cannot install Auto Effort from the published catalog. Read the Claude Code catalog to confirm Auto Effort is still offered there.
 
 ## Published behavior and earlier evidence
