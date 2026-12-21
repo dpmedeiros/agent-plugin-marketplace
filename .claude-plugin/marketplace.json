@@ -12,7 +12,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-agile-workflow-plugin.git",
-        "sha": "563abfd75e457702c91334f46d22f44c4b8d5d61"
+        "sha": "d5d2424b8a6597727b4c58e209f3d2d6aca942ec"
       }
     },
     {
@@ -22,7 +22,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-auto-effort-plugin.git",
-        "sha": "a98a24ff9046dd6bc15db5400541deb35ab8f521"
+        "sha": "c29813d54746d433c6ac9b446c9310cbcdb7976d"
       }
     },
     {
@@ -32,7 +32,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-design-walkthrough-plugin.git",
-        "sha": "80e92f302bb2dc6d87f7d144d05392591f08c296"
+        "sha": "2017e5f12d4d5ed44bd2db333cd26141a4068182"
       }
     },
     {
@@ -42,7 +42,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-engineering-writing-plugin.git",
-        "sha": "9f85cf6a92717ee1d9c4f58813684bf2419ab2be"
+        "sha": "fa50832c93a92cb021352d54f8be491dedfa51c0"
       }
     },
     {
@@ -52,7 +52,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
-        "sha": "e26cfaa2bab40fb16257a4b396565820f3d42649"
+        "sha": "4fa1a28fdfcaadc4063a78ca574ce5d5446dc489"
       }
     }
   ]
