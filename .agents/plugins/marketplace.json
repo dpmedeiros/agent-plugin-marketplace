@@ -12,7 +12,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-agile-workflow-plugin.git",
-        "sha": "d5d2424b8a6597727b4c58e209f3d2d6aca942ec"
+        "sha": "141415445bd1f53190d7c20a83eb24d463cd1d02"
       }
     },
     {
@@ -22,7 +22,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-auto-effort-plugin.git",
-        "sha": "0f7b5aa16bdd04e7f2f9b3c0ef405b32fe9ceb8f"
+        "sha": "4d87cc1860e06ad38f6bac56501f1afbfd829c96"
       }
     },
     {
