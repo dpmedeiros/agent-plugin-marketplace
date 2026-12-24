@@ -43,4 +43,4 @@ diff <(jq -S . .agents/plugins/marketplace.json) <(jq -S . .claude-plugin/market
 ## Documentation
 
 - `README.md` has the plugin table and install commands. Update it when adding or removing a plugin or changing which clients it supports.
-- `docs/engineering-workflows.md` has example prompts for each plugin except Auto Effort, which links to its own README. Its links point to headings in the plugin repositories, some at `main` and some at a fixed commit. Check them when a plugin's README changes.
+- `docs/engineering-workflows.md` has example prompts for each plugin except Auto Effort and Usage Meter, which link to their own READMEs. Its links point to headings in the plugin repositories, some at `main` and some at a fixed commit. Check them when a plugin's README changes.
