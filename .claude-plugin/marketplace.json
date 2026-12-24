@@ -54,6 +54,16 @@
         "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
         "sha": "457163296fdbc8e168b165138f2034978daf2866"
       }
+    },
+    {
+      "name": "usage-meter",
+      "description": "Shows plan limits, a pace forecast and context use above the prompt, and can compact the conversation for you.",
+      "category": "Developer Tools",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dpmedeiros/agent-usage-meter-plugin.git",
+        "sha": "9bc59f8f63806f269d5816690c6fa769417b0ad8"
+      }
     }
   ]
 }

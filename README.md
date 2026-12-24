@@ -20,12 +20,15 @@ Use the plugin that helps with the step you’re on.
 | `design-walkthrough` | Work through a design choice, simplify a proposal or review how a finished feature behaves. [Design Walkthrough examples](docs/engineering-workflows.md#design-walkthrough) |
 | `independent-implementation` | Have separate agents test, implement and review a change. Select review sources, check skill updates and inspect Java dependencies. [Independent Implementation examples](docs/engineering-workflows.md#independent-implementation) |
 | `engineering-writing` | Revise a setup guide, explain a pull request or write a review finding someone can act on. [Engineering Writing examples](docs/engineering-workflows.md#engineering-writing) |
+| `usage-meter` | Claude Code only. See plan limits, a pace forecast and context use above the prompt, and let it compact the conversation for you. [Usage Meter](https://github.com/dpmedeiros/agent-usage-meter-plugin#readme) |
 
 ## Install a plugin
 
 Add the marketplace once in each client you use. The commands install Engineering Writing. For another plugin available in your client, substitute its ID from the table for `engineering-writing`.
 
 Auto Effort runs in Claude Code and in Conocidex builds with prompt effort support. Use the [Auto Effort setup guide](https://github.com/dpmedeiros/agent-auto-effort-plugin#install) to install and enable its hook in either host.
+
+Usage Meter runs in Claude Code only.
 
 ### Codex
 
