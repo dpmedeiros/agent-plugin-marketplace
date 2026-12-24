@@ -64,6 +64,16 @@
         "url": "https://github.com/dpmedeiros/agent-usage-meter-plugin.git",
         "sha": "9bc59f8f63806f269d5816690c6fa769417b0ad8"
       }
+    },
+    {
+      "name": "worklog",
+      "description": "Reads your Claude Code sessions and writes a short report of your work each week.",
+      "category": "Productivity",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dpmedeiros/agent-worklog-plugin.git",
+        "sha": "6f0efca5067d3cb8dbbfe20d19b6455ae24eb05a"
+      }
     }
   ]
 }
