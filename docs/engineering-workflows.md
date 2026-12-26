@@ -70,6 +70,8 @@ Use Design Walkthrough when a design choice needs a decision or you want to see 
 
 Use Independent Implementation when you want tests and review to check the required behavior independently of the production code. Separate agents establish coverage, make changes and review the candidate. Use its companion skills for code review, review source selection and skill authoring.
 
+In Codex, [set up the engineering roles](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#use-the-engineering-roles) once after installation. Rerun setup only when `get-agent-args` reports a [stale role definition](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/skills/setup-engineering-roles/SKILL.md#refresh-a-stale-codex-role). Claude Code loads the roles directly from the plugin.
+
 **Example prompt** · Fix a bug with independent tests
 
 > Use Independent Implementation for this authorized fix. Submitting the same export request twice creates two files. Have a separate agent check whether an existing test catches that bug and add coverage only if needed. Show the test result before changing production code.
@@ -80,39 +82,39 @@ Use Independent Implementation when you want tests and review to check the requi
 
 > Use Independent Implementation to review this pull request against issue #42. Identify the revision and tests you checked. If a correction changes the revision, check the changed behavior and say which earlier checks still apply.
 
-[Prepare an independent review](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#use-the-skill)
+[Prepare an independent review](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/skills/independent-implementation/references/review.md)
 
 **Example prompt** · Investigate costly rework
 
 > Run an Implementation Post-Mortem on the export fix. Trace why the restart case surfaced after two rounds of fixes and identify the earliest check that could have caught it.
 
-[Run an Implementation Post-Mortem](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#use-the-skill)
+[Run an Implementation Post-Mortem](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/skills/implementation-post-mortem/SKILL.md)
 
 **Example prompt** · Check agent instructions and plugin changes
 
 > Use Skill Authoring on the staged `AGENTS.md` and skill edits. Flag conflicting rules and check the plugin version and behavioral eval coverage.
 
-[Check instruction and plugin changes](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#author-skills-and-plugins)
+[Check instruction and plugin changes](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/skills/skill-authoring/SKILL.md)
 
 **Example prompt** · Choose review sources
 
 > Use Review Sources to check which release-policy documents apply to this pull request. Read each candidate’s opening and headings before deciding whether to exclude it.
 
-[Select review sources](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#review-code-and-choose-sources)
+[Select review sources](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/skills/review-sources/SKILL.md)
 
 **Example prompt** · Review code
 
 > Use Independent Implementation’s Code Review skill on this branch. Check the complete diff against `main` and cite the file and line for each issue you find.
 
-[Review code](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#review-code-and-choose-sources)
+[Review code](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/skills/code-review/SKILL.md)
 
-In Claude Code, the Independent Implementation hooks can require the agent to read the applicable guide before editing instructions or code. [Claude Code hooks](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#claude-code-hooks)
+In Claude Code, the Independent Implementation hooks can require the agent to read the applicable guide before editing instructions or code. [Claude Code hooks](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/docs/hooks.md#claude-code)
 
 **Example prompt** · Inspect a Java dependency
 
 > Use Inspect Java Dependencies to find where our pinned Jackson version handles unknown JSON fields. Read the source JAR for that version and point me to the method.
 
-[Inspect Java dependencies](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/README.md#inspect-java-dependencies)
+[Inspect Java dependencies](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/skills/inspect-java-dependencies/SKILL.md)
 
 ## Engineering Writing
 
