@@ -17,7 +17,7 @@
     },
     {
       "name": "auto-effort",
-      "description": "Pick reasoning effort for each prompt. Supports Claude Code and Conocidex builds with prompt effort hooks.",
+      "description": "Pick reasoning effort for each prompt. Requires Claude Code or a custom Codex build with prompt effort hooks.",
       "category": "Developer Tools",
       "source": {
         "source": "url",
@@ -52,7 +52,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
-        "sha": "d4f50bc24d3300e488bda3eff6c1bcc4f442310f"
+        "sha": "441ac02c3a6524555127c6fca200f4e8138fedc0"
       }
     }
   ]
