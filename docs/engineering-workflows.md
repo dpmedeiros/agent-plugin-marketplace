@@ -108,7 +108,7 @@ In Codex, [set up the engineering roles](https://github.com/dpmedeiros/agent-ind
 
 [Review code](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/skills/code-review/SKILL.md)
 
-In Claude Code, the Independent Implementation hooks can require the agent to read the applicable guide before editing instructions or code. [Claude Code hooks](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/docs/hooks.md#claude-code)
+In Claude Code, typing a review command adds a reminder about independent assessment and the requested report format. [Claude Code hooks](https://github.com/dpmedeiros/agent-independent-implementation-plugin/blob/main/docs/hooks.md#claude-code)
 
 **Example prompt** · Inspect a Java dependency
 
