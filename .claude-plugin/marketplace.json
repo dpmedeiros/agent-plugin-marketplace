@@ -47,12 +47,12 @@
     },
     {
       "name": "independent-implementation",
-      "description": "Coordinate implementation and review, check skill authoring, and inspect Java dependencies. Includes Codex and Claude Code hooks.",
+      "description": "Coordinate implementation and review, check skill authoring, and inspect Java dependencies. Includes a Claude Code hook for review commands.",
       "category": "Developer Tools",
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
-        "sha": "144f15f49796f7346551b064227d22d63765c271"
+        "sha": "c034f8c051d031a683c117fc06447d8d6e19bd96"
       }
     },
     {
