@@ -42,7 +42,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-engineering-writing-plugin.git",
-        "sha": "5c130ef52d2ce987094c2a1d424f696f8031d74c"
+        "sha": "e0eee1b5e357043d84353a9d6e4edc7b790bf54f"
       }
     },
     {
@@ -52,7 +52,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dpmedeiros/agent-independent-implementation-plugin.git",
-        "sha": "a960e0fc67303def08eac195f71b1f3f0c3cf9cb"
+        "sha": "144f15f49796f7346551b064227d22d63765c271"
       }
     },
     {
